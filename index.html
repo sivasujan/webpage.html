@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return check()">
+
+Name:
+<input type="text" id="name"><br><br>
+
+Email:
+<input type="text" id="email"><br><br>
+
+Password:
+<input type="password" id="pass"><br><br>
+
+Phone:
+<input type="text" id="phone"><br><br>
+
+Date of Birth:
+<input type="date"><br><br>
+
+<input type="submit" value="Submit">
+
+</form>
+
+<p id="msg"></p>
+
+<script>
+function check() {
+
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var pass = document.getElementById("pass").value;
+    var phone = document.getElementById("phone").value;
+    var msg = document.getElementById("msg");
+
+    if (name.length < 3) {
+        msg.innerHTML = "Name must be at least 3 letters";
+        return false;
+    }
+
+    if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+        msg.innerHTML = "Invalid Email";
+        return false;
+    }
+
+    if (pass.length < 8) {
+        msg.innerHTML = "Password must be at least 8 characters";
+        return false;
+    }
+
+    if (phone.length != 10) {
+        msg.innerHTML = "Phone number must be 10 digits";
+        return false;
+    }
+
+    msg.innerHTML = "Form Submitted Successfully";
+    return true;
+}
+</script>
+
+</body>
+</html>
